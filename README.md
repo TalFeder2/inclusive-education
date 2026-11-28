@@ -64,3 +64,21 @@ Strip tracking text from a link before pasting it — anything after a `?`, such
 The usual cause is a missing comma or quotation mark in `status.json`. Dates in
 `next` and `updated` must be written year first (`2026-12-03`); any other format
 shows as not set.
+
+### Zoom meetings
+
+Add a `zoom` block to a course and it appears in the **Live sessions** section
+under the four cards, with a Join button:
+
+```json
+"zoom": {
+  "when": "Sunday 29 November, 20:00 (Jerusalem time)",
+  "url": "https://oranim-ac-il.zoom.us/j/..."
+}
+```
+
+Delete the whole `zoom` block when the meeting is over. With no meetings set on
+any course, the Live sessions section disappears by itself.
+
+A link posted here is public — anyone who finds the page can use it. Ask the
+lecturer to switch on the Zoom waiting room before you publish one.

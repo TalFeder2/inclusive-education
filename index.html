@@ -77,12 +77,16 @@ h1{font-size:28px;font-weight:700;line-height:1.25;margin:22px 0 4px;color:var(-
 .ico.todo{background:#6f42c1}
 .ico.due{background:#e8710a}
 .ico.when{background:#1a7f51}
+.ico.live{background:#b02a37}
 .act-body{min-width:0;flex:1}
 .act-label{font-size:12px;font-weight:600;color:var(--muted);margin:0 0 1px;
   text-transform:uppercase;letter-spacing:.04em}
 .act-text{margin:0;font-size:15px;overflow-wrap:anywhere}
 .act-text.big{font-size:17px;font-weight:600;color:var(--navy)}
 .act-text.date{font-variant-numeric:tabular-nums}
+.joinbtn{display:inline-block;margin-top:7px;background:var(--link);color:#fff;
+  font-size:14px;font-weight:600;text-decoration:none;padding:7px 15px;border-radius:5px}
+.joinbtn:hover{background:#0b579b}
 
 /* ---- today's date, beside the page title ---- */
 .head-row{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;
@@ -165,6 +169,14 @@ footer{border-top:1px solid var(--line);background:var(--soft);padding:18px 0;
 
   <div id="board"></div>
 
+  <section class="section" id="livewrap" style="display:none">
+    <div class="sec-head"><div class="sec-main">
+      <h2 class="sec-title">Live sessions</h2>
+      <p class="sec-who">Every Zoom meeting, in one place</p>
+    </div></div>
+    <ul class="acts" id="livelist"></ul>
+  </section>
+
   <section class="section">
     <div class="sec-head">
       <div class="sec-main">
@@ -184,6 +196,8 @@ footer{border-top:1px solid var(--line);background:var(--soft);padding:18px 0;
   var board = document.getElementById('board');
   var pieces = document.getElementById('pieces');
   var notice = document.getElementById('notice');
+  var livewrap = document.getElementById('livewrap');
+  var livelist = document.getElementById('livelist');
 
   // Today's date, so the page states plainly which day you are looking at.
   var t = document.getElementById('today');
@@ -194,7 +208,8 @@ footer{border-top:1px solid var(--line);background:var(--soft);padding:18px 0;
     content: '<path d="M4 5h16v14H4z"/><path d="M4 9h16"/>',
     todo:    '<path d="M5 12l5 5L19 7"/>',
     due:     '<path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/>',
-    when:    '<path d="M5 5h14v15H5z"/><path d="M5 10h14M9 3v4M15 3v4"/>'
+    when:    '<path d="M5 5h14v15H5z"/><path d="M5 10h14M9 3v4M15 3v4"/>',
+    live:    '<path d="M3 7h12v10H3z"/><path d="M15 11l6-3v8l-6-3z"/>'
   };
 
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){
@@ -270,6 +285,27 @@ footer{border-top:1px solid var(--line);background:var(--soft);padding:18px 0;
       + '</div>';
   }
 
+  // Every course that has a Zoom meeting set, gathered into one list.
+  function liveRows(list){
+    var h = '';
+    for (var i = 0; i < list.length; i++){
+      var c = list[i], z = c.zoom;
+      if (!z) continue;
+      var url = safeUrl(z.url), when = z.when ? esc(z.when) : '';
+      if (!url && !when) continue;
+      h += '<li class="act">'
+        + '<span class="ico live"><svg viewBox="0 0 24 24" aria-hidden="true">'
+        + ICON.live + '</svg></span>'
+        + '<div class="act-body"><p class="act-label">' + esc(c.en) + '</p>'
+        + (when ? '<p class="act-text">' + esc(c.who) + ' &middot; ' + when + '</p>'
+                : '<p class="act-text">' + esc(c.who) + '</p>')
+        + (url ? '<a class="joinbtn" href="' + esc(url) + '" target="_blank" rel="noopener">'
+               + 'Join the Zoom meeting</a>' : '')
+        + '</div></li>';
+    }
+    return h;
+  }
+
   function render(data){
     var note = (data && data.notice) || '';
     notice.innerHTML = note
@@ -281,6 +317,10 @@ footer{border-top:1px solid var(--line);background:var(--soft);padding:18px 0;
     var list = (data && data.courses) || [], h = '';
     for (var i = 0; i < list.length; i++) h += card(list[i]);
     board.innerHTML = h || '<p class="empty">No courses are listed yet.</p>';
+
+    var lh = liveRows(list);
+    livelist.innerHTML = lh;
+    livewrap.style.display = lh ? '' : 'none';
 
     var m = (data && data.media) || [], mh = '';
     for (var j = 0; j < m.length; j++) mh += piece(m[j], j === 0);

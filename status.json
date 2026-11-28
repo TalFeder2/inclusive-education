@@ -35,7 +35,11 @@
       "now": "Work on Assignment 4.",
       "due": "Zoom meeting on Sunday 29 November",
       "next": "On the Zoom meeting (it will be recorded)",
-      "updated": "2026-11-24"
+      "updated": "2026-11-28",
+      "zoom": {
+        "when": "Sunday 29 November, 20:00 (Jerusalem time)",
+        "url": "https://oranim-ac-il.zoom.us/j/82176347112?pwd=F8MNqQnbUp6XFq1Oao0b2Zlk6uBvZC.1"
+      }
     }
   ],
   "media": [
