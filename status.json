@@ -4,11 +4,22 @@
     {
       "en": "Quantitative Research + practice",
       "who": "Dr. Danny Glick · practice with Or Malca",
-      "unit": "Week 6",
-      "now": "The Week 6 module is open on the course site: slides, the lesson recording and Assignment 6, all in the Module 6 folder. Keep working in the same groups, with one student submitting for the group. After watching the recording, go to the Week 6 Community Forum.",
-      "due": "Assignment 6, in the Module 6 folder — one submission per group",
+      "unit": "Week 7",
+      "now": "The Week 7 module has been open since Thursday: the slides (Reliability and Validity), the lesson recording, Assignment 7 and the Lesson 7 Community Forum, all in the Module 7 folder. Keep working in the same groups, with one student submitting for the group. After watching the recording, go to the Community Forum. If you cannot see or open this week's materials, write to Danny.",
+      "due": "Assignment 7, in the Module 7 folder — one submission per group",
       "next": "A new unit will be uploaded on Wednesday. Exercise on Tuesday.",
-      "updated": "2026-11-22"
+      "updated": "2026-11-29",
+      "contacts": [
+        {
+          "name": "Dr. Danny Glick",
+          "email": "danny.glick@oranim.ac.il"
+        },
+        {
+          "name": "Or Malca",
+          "role": "practice (TA)",
+          "email": "or.malca@oranim.ac.il"
+        }
+      ]
     },
     {
       "en": "Social Deviance and Cohesion in Society",
@@ -17,7 +28,13 @@
       "now": "See the Unit 5 instructions on Moodle.",
       "due": "Exercises kit: instructions will be given in week 8 of the semester",
       "next": "On Sunday",
-      "updated": "2026-11-24"
+      "updated": "2026-11-24",
+      "contacts": [
+        {
+          "name": "Dr. Tal Feder",
+          "email": "tal_f@oranim.ac.il"
+        }
+      ]
     },
     {
       "en": "Who Helps the Helpers?",
@@ -26,7 +43,13 @@
       "now": "Please sign up for the workshop on Thursday 3 December. Lessons up to 8 are open.",
       "due": "",
       "next": "Soon",
-      "updated": "2026-11-24"
+      "updated": "2026-11-24",
+      "contacts": [
+        {
+          "name": "Prof. Laura Wurman",
+          "email": "laura_s@oranim.ac.il"
+        }
+      ]
     },
     {
       "en": "The Professional Identity of Educators Working with Marginalized Students",
@@ -39,7 +62,13 @@
       "zoom": {
         "when": "Sunday 29 November, 20:00 (Jerusalem time)",
         "url": "https://oranim-ac-il.zoom.us/j/82176347112?pwd=F8MNqQnbUp6XFq1Oao0b2Zlk6uBvZC.1"
-      }
+      },
+      "contacts": [
+        {
+          "name": "Dr. Rachel Ravid",
+          "email": "rachel_r@oranim.ac.il"
+        }
+      ]
     }
   ],
   "media": [

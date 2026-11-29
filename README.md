@@ -82,3 +82,18 @@ any course, the Live sessions section disappears by itself.
 
 A link posted here is public — anyone who finds the page can use it. Ask the
 lecturer to switch on the Zoom waiting room before you publish one.
+
+### Who to write to
+
+Add a `contacts` list to a course and it appears as the last row on the card,
+each name with a clickable address:
+
+```json
+"contacts": [
+  { "name": "Dr. Danny Glick", "email": "danny.glick@oranim.ac.il" },
+  { "name": "Or Malca", "role": "practice (TA)", "email": "or.malca@oranim.ac.il" }
+]
+```
+
+`role` is optional. Use institutional addresses only — this page is public, so a
+personal address published here is exposed to the whole web.

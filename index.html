@@ -78,12 +78,19 @@ h1{font-size:28px;font-weight:700;line-height:1.25;margin:22px 0 4px;color:var(-
 .ico.due{background:#e8710a}
 .ico.when{background:#1a7f51}
 .ico.live{background:#b02a37}
+.ico.who{background:#0b7285}
 .act-body{min-width:0;flex:1}
 .act-label{font-size:12px;font-weight:600;color:var(--muted);margin:0 0 1px;
   text-transform:uppercase;letter-spacing:.04em}
 .act-text{margin:0;font-size:15px;overflow-wrap:anywhere}
 .act-text.big{font-size:17px;font-weight:600;color:var(--navy)}
 .act-text.date{font-variant-numeric:tabular-nums}
+.act-text.contact{margin-top:6px}
+.act-text.contact:first-of-type{margin-top:0}
+.cname{font-weight:600;color:var(--navy)}
+.crole{color:var(--muted)}
+.act-body a:not(.joinbtn){color:var(--link);text-decoration:none;overflow-wrap:anywhere}
+.act-body a:not(.joinbtn):hover{text-decoration:underline}
 .joinbtn{display:inline-block;margin-top:7px;background:var(--link);color:#fff;
   font-size:14px;font-weight:600;text-decoration:none;padding:7px 15px;border-radius:5px}
 .joinbtn:hover{background:#0b579b}
@@ -209,7 +216,8 @@ footer{border-top:1px solid var(--line);background:var(--soft);padding:18px 0;
     todo:    '<path d="M5 12l5 5L19 7"/>',
     due:     '<path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/>',
     when:    '<path d="M5 5h14v15H5z"/><path d="M5 10h14M9 3v4M15 3v4"/>',
-    live:    '<path d="M3 7h12v10H3z"/><path d="M15 11l6-3v8l-6-3z"/>'
+    live:    '<path d="M3 7h12v10H3z"/><path d="M15 11l6-3v8l-6-3z"/>',
+    who:     '<path d="M3 6h18v12H3z"/><path d="M3.5 7l8.5 6 8.5-6"/>'
   };
 
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){
@@ -256,6 +264,31 @@ footer{border-top:1px solid var(--line);background:var(--soft);padding:18px 0;
       + '<p class="act-text' + (cls ? ' ' + cls : '') + '">' + esc(value) + '</p></div></li>';
   }
 
+  function safeMail(a){
+    a = String(a == null ? '' : a).trim();
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a) ? a : '';
+  }
+
+  // Everyone a student can write to about this course. No contacts, no row.
+  function contacts(list){
+    if (!list || !list.length) return '';
+    var lines = '';
+    for (var i = 0; i < list.length; i++){
+      var p = list[i], mail = safeMail(p.email);
+      if (!p.name && !mail) continue;
+      lines += '<p class="act-text contact"><span class="cname">' + esc(p.name) + '</span>'
+        + (p.role ? ' <span class="crole">&middot; ' + esc(p.role) + '</span>' : '')
+        + (mail ? '<br><a href="mailto:' + esc(mail) + '">' + esc(mail) + '</a>' : '')
+        + '</p>';
+    }
+    if (!lines) return '';
+    return '<li class="act">'
+      + '<span class="ico who"><svg viewBox="0 0 24 24" aria-hidden="true">'
+      + ICON.who + '</svg></span>'
+      + '<div class="act-body"><p class="act-label">Who to write to</p>'
+      + lines + '</div></li>';
+  }
+
   function card(c){
     var unit = String(c.unit == null ? '' : c.unit);
     return '<section class="section">'
@@ -268,6 +301,7 @@ footer{border-top:1px solid var(--line);background:var(--soft);padding:18px 0;
       + act('todo', 'What to do now', c.now)
       + act('due', 'Next thing due', c.due)
       + act('when', 'Next update expected', nextText(c.next), isDate(c.next) ? 'date' : '')
+      + contacts(c.contacts)
       + '</ul></section>';
   }
 
