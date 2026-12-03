@@ -8,7 +8,7 @@
       "now": "The Week 7 module has been open since Thursday: the slides (Reliability and Validity), the lesson recording, Assignment 7 and the Lesson 7 Community Forum, all in the Module 7 folder. Keep working in the same groups, with one student submitting for the group. After watching the recording, go to the Community Forum. If you cannot see or open this week's materials, write to Danny.",
       "due": "Assignment 7, in the Module 7 folder — one submission per group",
       "next": "A new unit will be uploaded on Wednesday. Exercise on Tuesday.",
-      "updated": "2026-11-29",
+      "updated": "2026-12-03",
       "contacts": [
         {
           "name": "Dr. Danny Glick",
@@ -19,7 +19,11 @@
           "role": "practice (TA)",
           "email": "or.malca@oranim.ac.il"
         }
-      ]
+      ],
+      "zoom": {
+        "when": "Practice session with Or Malca — the same link every week",
+        "url": "https://oranim-ac-il.zoom.us/j/89252835154"
+      }
     },
     {
       "en": "Social Deviance and Cohesion in Society",
