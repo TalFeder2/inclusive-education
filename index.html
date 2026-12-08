@@ -79,6 +79,7 @@ h1{font-size:28px;font-weight:700;line-height:1.25;margin:22px 0 4px;color:var(-
 .ico.when{background:#1a7f51}
 .ico.live{background:#b02a37}
 .ico.who{background:#0b7285}
+.ico.tool{background:#7048a8}
 .act-body{min-width:0;flex:1}
 .act-label{font-size:12px;font-weight:600;color:var(--muted);margin:0 0 1px;
   text-transform:uppercase;letter-spacing:.04em}
@@ -217,7 +218,9 @@ footer{border-top:1px solid var(--line);background:var(--soft);padding:18px 0;
     due:     '<path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/>',
     when:    '<path d="M5 5h14v15H5z"/><path d="M5 10h14M9 3v4M15 3v4"/>',
     live:    '<path d="M3 7h12v10H3z"/><path d="M15 11l6-3v8l-6-3z"/>',
-    who:     '<path d="M3 6h18v12H3z"/><path d="M3.5 7l8.5 6 8.5-6"/>'
+    who:     '<path d="M3 6h18v12H3z"/><path d="M3.5 7l8.5 6 8.5-6"/>',
+    tool:    '<path d="M14 4h6v6"/><path d="M20 4l-9 9"/>'
+             + '<path d="M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/>'
   };
 
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){
@@ -289,6 +292,25 @@ footer{border-top:1px solid var(--line);background:var(--soft);padding:18px 0;
       + lines + '</div></li>';
   }
 
+  // Course apps and other links students should open. No tools, no row.
+  function tools(list){
+    if (!list || !list.length) return '';
+    var html = '';
+    for (var i = 0; i < list.length; i++){
+      var t = list[i], url = safeUrl(t.url);
+      if (!url || !t.label) continue;
+      html += (t.note ? '<p class="act-text">' + esc(t.note) + '</p>' : '')
+        + '<a class="joinbtn" href="' + esc(url) + '" target="_blank" rel="noopener">'
+        + esc(t.label) + '</a><br>';
+    }
+    if (!html) return '';
+    return '<li class="act">'
+      + '<span class="ico tool"><svg viewBox="0 0 24 24" aria-hidden="true">'
+      + ICON.tool + '</svg></span>'
+      + '<div class="act-body"><p class="act-label">Open this</p>'
+      + html + '</div></li>';
+  }
+
   function card(c){
     var unit = String(c.unit == null ? '' : c.unit);
     return '<section class="section">'
@@ -299,6 +321,7 @@ footer{border-top:1px solid var(--line);background:var(--soft);padding:18px 0;
       + '<ul class="acts">'
       + act('content', 'Unit we are on', unit, unit.length <= 18 ? 'big' : '')
       + act('todo', 'What to do now', c.now)
+      + tools(c.tools)
       + act('due', 'Next thing due', c.due)
       + act('when', 'Next update expected', nextText(c.next), isDate(c.next) ? 'date' : '')
       + contacts(c.contacts)

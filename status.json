@@ -28,15 +28,22 @@
     {
       "en": "Social Deviance and Cohesion in Society",
       "who": "Dr. Tal Feder",
-      "unit": "Unit 5",
-      "now": "See the Unit 5 instructions on Moodle.",
-      "due": "Exercises kit: instructions will be given in week 8 of the semester",
-      "next": "On Sunday",
-      "updated": "2026-11-24",
+      "unit": "Exercise kit",
+      "now": "This week you start designing your study and drafting parts of your seminar paper. Work through it in three steps. 1. In the Research Lab, watch the two videos on planning a survey-based study and on designing a questionnaire, then take the practice quizzes — they are for practice only and do not count towards your grade. 2. Develop your research question using the app I built for it. There is a short video showing how to use the app. 3. Begin working through the exercise kit. Choosing a clear research question is the most important first step: it decides both what you read for your literature review and what you ask in your questionnaire.",
+      "due": "The exercise kit — four tasks: choose and describe your research question, plan your literature review, draft its first section, and start your questionnaire. Due in two weeks, on Tuesday 22 December. If you need longer, tell me — we can be flexible.",
+      "next": "On Sunday 13 December",
+      "updated": "2026-12-08",
       "contacts": [
         {
           "name": "Dr. Tal Feder",
           "email": "tal_f@oranim.ac.il"
+        }
+      ],
+      "tools": [
+        {
+          "label": "Research question builder",
+          "url": "https://talfeder2.github.io/inclusive-education/research-question/deviance/",
+          "note": "The app for step 2 — use it to develop and sharpen your research question."
         }
       ]
     },
